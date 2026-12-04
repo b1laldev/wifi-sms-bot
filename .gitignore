@@ -1,0 +1,7 @@
+.venv/
+.env
+sms_store.db
+adbkey
+adbkey.pub
+__pycache__/
+*.pyc
