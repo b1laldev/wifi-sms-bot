@@ -54,15 +54,6 @@ def save_message(sms_id: int, sender: str, timestamp: str, body: str, telegram_s
         conn.commit()
 
 
-def get_latest_message() -> StoredMessage | None:
-    with closing(sqlite3.connect(DB_PATH)) as conn:
-        row = conn.execute(
-            "SELECT sms_id, sender, sms_timestamp, body, telegram_sent, received_at "
-            "FROM messages ORDER BY sms_id DESC LIMIT 1"
-        ).fetchone()
-    return StoredMessage(*row[:4], bool(row[4]), row[5]) if row else None
-
-
 def list_messages(limit: int = 100) -> list[StoredMessage]:
     with closing(sqlite3.connect(DB_PATH)) as conn:
         rows = conn.execute(

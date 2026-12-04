@@ -2,8 +2,7 @@
 
 Android asosidagi 4G WiFi pocket router'ga **ADB (USB)** orqali ulanib,
 SIM'ga kelgan SMS'larni (masalan tasdiqlash kodlarini) avtomatik ravishda
-**Telegram bot**'ga forward qiluvchi va qurilmaning o'z fizik ekranida
-oxirgi SMS'ni ko'rsatuvchi skript.
+**Telegram bot**'ga forward qiluvchi skript.
 
 ## Qanday ishlaydi
 
@@ -13,9 +12,7 @@ SMS'ni tizim logiga (`logcat`) ochiq matn holida yozib qo'yadi. Skript bu
 logni ADB orqali muntazam o'qib, yangi SMS'larni aniqlaydi va:
 
 1. mahalliy SQLite faylida saqlaydi (dublikat bo'lmasligi uchun),
-2. Telegram bot orqali sizga yuboradi,
-3. qurilmaning o'z ekranida har 5 soniyada standart holat (SSID/parol/signal)
-   bilan oxirgi kelgan SMS matni orasida almashtirib ko'rsatadi.
+2. Telegram bot orqali sizga yuboradi.
 
 ## O'rnatish
 
@@ -45,27 +42,16 @@ Hammasi tayyor bo'lsa, ishga tushiring:
 python3 main.py
 ```
 
-## Ekranni boshqarish — hozirgi holat
-
-`screen.py` faylida tsikl tuzilishi (5 soniyada bir almashish) tayyor,
-lekin **qurilmaning fizik ekranini ADB orqali qanday boshqarish (qaysi
-servis/buyruq) hali aniqlanmagan** — bu qism qurilma ulanib,
-`python3 inspect_screen.py` orqali tekshirilgandan keyin to'ldiriladi.
-Shu bosqichgacha `screen.py` hech narsa qilmaydi (xato chiqarmaydi, lekin
-ekranga ham chiqarmaydi).
-
 ## Fayllar
 
 | Fayl | Vazifasi |
 | --- | --- |
-| `main.py` | Asosiy tsikl: logcat'ni o'qiydi, Telegram'ga yuboradi, ekran tsiklini ishga tushiradi |
+| `main.py` | Asosiy tsikl: logcat'ni o'qiydi, Telegram'ga yuboradi |
 | `android_sms.py` | ADB ulanish + logcat'dan SMS ajratib olish |
 | `device_link.py` | Butun dastur bo'ylab yagona, lock bilan himoyalangan ADB ulanish |
 | `adb_tcp.py` | ADB orqali qurilma ichidagi TCP portlarga xom so'rov yuborish (kerak bo'lsa) |
 | `forward.py` | Telegram'ga xabar yuborish |
 | `storage.py` | SQLite — kelgan SMS'larni saqlash |
-| `screen.py` | Fizik ekran tsikli (hozircha TODO qismi bor) |
-| `inspect_screen.py` | Ekranni boshqaruvchi servisni topish uchun diagnostika skripti |
 | `doctor.py` | ADB ulanishini tekshirish |
 | `usb_backend_fix.py` | macOS'da libusb kutubxonasini avtomatik topish |
 

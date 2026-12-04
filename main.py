@@ -2,9 +2,7 @@
 """WiFi router'dagi SIM'ga kelgan SMS'larni ADB/logcat orqali o'qib:
 
   1) mahalliy SQLite'da saqlaydi,
-  2) Telegram bot'ga forward qiladi,
-  3) qurilmaning o'z fizik ekranida har 5 soniyada standart holat va
-     oxirgi kelgan SMS orasida almashtirib ko'rsatadi.
+  2) Telegram bot'ga forward qiladi.
 """
 from __future__ import annotations
 
@@ -16,7 +14,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import device_link  # noqa: E402
-import screen  # noqa: E402
 import storage  # noqa: E402
 from android_sms import parse_sms_log  # noqa: E402
 from forward import format_message, send_telegram  # noqa: E402
@@ -28,7 +25,6 @@ def run() -> None:
     chat_id = os.environ["TELEGRAM_CHAT_ID"]
 
     storage.init_db()
-    screen.start()
 
     last_id = storage.get_last_sms_id()
     bootstrapped = last_id > 0
